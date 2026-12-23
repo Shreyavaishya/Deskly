@@ -1,4 +1,4 @@
-
+import chatRouter from "./routes/chat.js";
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -14,6 +14,8 @@ app.use(
 );
 
 app.use(express.json({ limit: "1mb" }));
+
+app.use("/api/chat", chatRouter);
 
 app.get("/", (_req, res) => {
   res.json({

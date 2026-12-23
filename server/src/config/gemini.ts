@@ -17,3 +17,7 @@ export const EMBEDDING_MODEL =
 export const EMBEDDING_DIMENSIONS = Number(
   process.env.EMBEDDING_DIMENSIONS || 768
 );
+
+export const GENERATION_MODEL =
+  process.env.GEMINI_GENERATION_MODEL ||
+   "gemini-3.5-flash-lite";
