@@ -1,10 +1,19 @@
 
 import { Annotation } from "@langchain/langgraph";
-import type { RetrievedChunk } from "../rag/retriever.js";
+
+import type { RetrievedChunk } from
+  "../rag/retriever.js";
+
 import type { AgentResponse } from "./types.js";
+import type { AgentRoute } from "./router.js";
 
 export const AgentState = Annotation.Root({
   question: Annotation<string>(),
+
+  route: Annotation<AgentRoute>({
+    reducer: (_, next) => next,
+    default: () => "rag",
+  }),
 
   documents: Annotation<RetrievedChunk[]>({
     reducer: (_, next) => next,
@@ -17,4 +26,5 @@ export const AgentState = Annotation.Root({
   }),
 });
 
-export type AgentStateType = typeof AgentState.State;
+export type AgentStateType =
+  typeof AgentState.State;

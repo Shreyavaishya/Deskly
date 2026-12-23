@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "ingest": "tsx src/scripts/ingest-documents.ts",
     "test:retrieval": "tsx src/scripts/test-retrieval.ts",
-    "test:agent": "tsx src/scripts/test-agent.ts"
+    "test:agent": "tsx src/scripts/test-agent.ts",
+    "test:mcp": "tsx src/scripts/test-mcp.ts"
   },
   "keywords": [],
   "author": "",
@@ -21,6 +22,7 @@
     "@google/genai": "^3.12.0",
     "@langchain/core": "^1.5.6",
     "@langchain/langgraph": "^1.8.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
