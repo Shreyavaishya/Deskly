@@ -33,3 +33,4 @@ export async function testDatabaseConnection() {
 
   return result.rows[0];
 }
+

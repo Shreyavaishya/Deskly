@@ -88,9 +88,9 @@ export async function generateMcpAnswer(
     const leave = BalanceSchema.parse(data);
 
     const lines = leave.balances.map(
-      (balance) =>
-        `- ${balance.leave_type}: ${balance.remaining_days} days remaining (${balance.used_days} used out of ${balance.total_days}).`
-    );
+  (balance) =>
+    `- **${balance.leave_type}:** **${balance.remaining_days} days remaining** (${balance.used_days} used out of ${balance.total_days}).`
+);
 
     return {
       status: "answered",
@@ -99,7 +99,7 @@ export async function generateMcpAnswer(
         "",
         ...lines,
         "",
-        "Source: Employee leave records via MCP.",
+        "*Source: Employee leave records via MCP.*",
       ].join("\n"),
       citations: [],
     };

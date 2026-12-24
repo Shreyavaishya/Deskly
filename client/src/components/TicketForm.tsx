@@ -97,7 +97,7 @@ export default function TicketForm({
       <motion.section
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-border bg-surface p-6 sm:p-8"
+        className="rounded-2xl border border-border bg-surface p-4 sm:p-6"
       >
         <div className="mb-5 flex items-center gap-3">
           <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">

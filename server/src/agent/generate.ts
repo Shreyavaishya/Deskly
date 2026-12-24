@@ -1,9 +1,9 @@
-
 import { z } from "zod";
 import { ai, GENERATION_MODEL } from "../config/gemini.js";
 import type { RetrievedChunk } from "../rag/retriever.js";
 import type { AgentResponse } from "./types.js";
 import { DESKLY_SYSTEM_PROMPT } from "./prompts.js";
+import { withRetry } from "../utils/retry.js";
 
 const AnswerSchema = z.object({
   answer: z.string().min(1),
@@ -27,47 +27,49 @@ export async function generateAnswer(
     content: document.content,
   }));
 
-  const result = await ai.models.generateContent({
-    model: GENERATION_MODEL,
+  const result = await withRetry(() =>
+    ai.models.generateContent({
+      model: GENERATION_MODEL,
 
-    contents: JSON.stringify({
-      question,
-      policyContext: context,
-    }),
+      contents: JSON.stringify({
+        question,
+        policyContext: context,
+      }),
 
-    config: {
-      systemInstruction: DESKLY_SYSTEM_PROMPT,
-      temperature: 0.1,
-      responseMimeType: "application/json",
-      responseSchema: {
-        type: "OBJECT",
-        properties: {
-          answer: {
-            type: "STRING",
-          },
-          status: {
-            type: "STRING",
-            enum: [
-              "answered",
-              "unanswerable",
-              "out_of_scope",
-            ],
-          },
-          citationIds: {
-            type: "ARRAY",
-            items: {
-              type: "INTEGER",
+      config: {
+        systemInstruction: DESKLY_SYSTEM_PROMPT,
+        temperature: 0.1,
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "OBJECT",
+          properties: {
+            answer: {
+              type: "STRING",
+            },
+            status: {
+              type: "STRING",
+              enum: [
+                "answered",
+                "unanswerable",
+                "out_of_scope",
+              ],
+            },
+            citationIds: {
+              type: "ARRAY",
+              items: {
+                type: "INTEGER",
+              },
             },
           },
+          required: [
+            "answer",
+            "status",
+            "citationIds",
+          ],
         },
-        required: [
-          "answer",
-          "status",
-          "citationIds",
-        ],
       },
-    },
-  });
+    })
+  );
 
   if (!result.text) {
     throw new Error("Gemini returned an empty response");

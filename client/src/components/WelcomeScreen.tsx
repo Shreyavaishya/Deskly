@@ -57,9 +57,9 @@ export default function WelcomeScreen({
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduceMotion ? 0 : 0.45 }}
-        className="max-w-4xl pb-10 pt-10 sm:pt-14 lg:pt-16"
+        className="max-w-4xl pb-8 pt-4 sm:pt-6 lg:pt-8"
       >
-        <div className="mb-7 flex items-center gap-2.5">
+        <div className="mb-5 flex items-center gap-2.5">
           <span className="size-2 rounded-full bg-primary" />
 
           <span className="font-mono text-[10px] font-medium uppercase tracking-[0.17em] text-muted sm:text-xs">
@@ -67,7 +67,7 @@ export default function WelcomeScreen({
           </span>
         </div>
 
-        <h1 className="text-[clamp(2.75rem,5.5vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.055em]">
+        <h1 className="text-[clamp(2.5rem,5vw,4rem)] font-semibold leading-[1.05] tracking-[-0.055em]">
           Less searching.
           <br />
           <span className="text-primary">
@@ -75,7 +75,7 @@ export default function WelcomeScreen({
           </span>
         </h1>
 
-        <p className="mb-7 mt-5 max-w-xl text-base leading-relaxed text-muted">
+        <p className="mb-5 mt-4 max-w-xl text-base leading-relaxed text-muted">
           From leave balances to IT troubleshooting.
           Get the answers you need, backed by company
           policies.
@@ -90,7 +90,7 @@ export default function WelcomeScreen({
           listening={listening}
         />
 
-          <div className="mt-7">
+          <div className="mt-5">
             <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.15em] text-muted">
               Popular questions
             </p>
@@ -117,7 +117,7 @@ export default function WelcomeScreen({
 
       <section
         id="capabilities"
-        className="grid gap-8 border-t border-border py-8 sm:grid-cols-3"
+        className="grid gap-6 border-t border-border py-6 sm:grid-cols-3"
       >
         <div className="flex items-start gap-3">
           <BookOpen size={21} className="mt-0.5 text-primary" />

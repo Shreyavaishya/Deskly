@@ -49,7 +49,7 @@ export default function QuestionInput({
         }}
         placeholder="What would you like to know today?"
         aria-label="Ask Deskly a question"
-        rows={3}
+        rows={2}
         maxLength={2000}
         className="w-full resize-none bg-transparent p-2 text-base leading-relaxed placeholder:text-slate-400 focus:outline-none"
       />

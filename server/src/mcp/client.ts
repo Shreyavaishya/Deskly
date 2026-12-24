@@ -27,7 +27,22 @@ async function connectMcp(): Promise<Client> {
     ],
     cwd: mcpDirectory,
     stderr: "inherit",
-  });
+
+    env: {
+      ...(process.env.DATABASE_URL
+        ? {
+            DATABASE_URL: process.env.DATABASE_URL,
+          }
+        : {}),
+
+      ...(process.env.DESKLY_EMPLOYEE_CODE
+        ? {
+            DESKLY_EMPLOYEE_CODE:
+              process.env.DESKLY_EMPLOYEE_CODE,
+          }
+        : {}),
+    },
+      });
 
   const client = new Client({
     name: "deskly-backend",
