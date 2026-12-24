@@ -3,7 +3,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import { testDatabaseConnection } from "./config/database.js";
-
+import ticketsRouter from "./routes/tickets.js";
 const app = express();
 const PORT = Number(process.env.PORT || 8000);
 
@@ -16,6 +16,7 @@ app.use(
 app.use(express.json({ limit: "1mb" }));
 
 app.use("/api/chat", chatRouter);
+app.use("/api/tickets", ticketsRouter);
 
 app.get("/", (_req, res) => {
   res.json({

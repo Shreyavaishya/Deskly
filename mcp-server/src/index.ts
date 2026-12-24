@@ -16,6 +16,11 @@ import { getLeaveBalance } from
 import { pool } from
   "./config/database.js";
 
+import {
+  createSupportTicket,
+  CreateTicketSchema,
+} from "./tools/ticket.js";
+
 const server = new McpServer({
   name: "deskly-mcp",
   version: "1.0.0",
@@ -84,6 +89,43 @@ server.registerTool(
           },
         ],
         isError: true,
+      };
+    }
+  }
+);
+
+
+server.registerTool(
+  "create_support_ticket",
+  {
+    title: "Create Support Ticket",
+
+    description:
+      "Create an HR or IT support ticket for the current employee only after explicit user confirmation. Never include passwords, API keys, or sensitive personal information.",
+
+    inputSchema: CreateTicketSchema.shape,
+  },
+  async (args) => {
+    try {
+      const result = await createSupportTicket(args);
+
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: JSON.stringify(result),
+          },
+        ],
+      };
+    } catch {
+      return {
+        isError: true,
+        content: [
+          {
+            type: "text" as const,
+            text: "Unable to create the support ticket.",
+          },
+        ],
       };
     }
   }

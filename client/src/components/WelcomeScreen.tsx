@@ -35,13 +35,17 @@ interface WelcomeScreenProps {
   question: string;
   onChange: (value: string) => void;
   onSubmit: () => void;
+  onVoice?: () => void;
+  listening?: boolean;
 }
 
 export default function WelcomeScreen({
   question,
   onChange,
   onSubmit,
-}: WelcomeScreenProps) {
+  onVoice,
+  listening,
+}: WelcomeScreenProps){
   const reduceMotion = useReducedMotion();
 
   return (
@@ -53,7 +57,7 @@ export default function WelcomeScreen({
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduceMotion ? 0 : 0.45 }}
-        className="max-w-4xl pb-16 pt-20 sm:pt-28 lg:pt-32"
+        className="max-w-4xl pb-10 pt-10 sm:pt-14 lg:pt-16"
       >
         <div className="mb-7 flex items-center gap-2.5">
           <span className="size-2 rounded-full bg-primary" />
@@ -63,7 +67,7 @@ export default function WelcomeScreen({
           </span>
         </div>
 
-        <h1 className="text-[clamp(3rem,7.5vw,6.5rem)] font-semibold leading-[0.99] tracking-[-0.065em]">
+        <h1 className="text-[clamp(2.75rem,5.5vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.055em]">
           Less searching.
           <br />
           <span className="text-primary">
@@ -71,7 +75,7 @@ export default function WelcomeScreen({
           </span>
         </h1>
 
-        <p className="mb-10 mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+        <p className="mb-7 mt-5 max-w-xl text-base leading-relaxed text-muted">
           From leave balances to IT troubleshooting.
           Get the answers you need, backed by company
           policies.
@@ -79,10 +83,12 @@ export default function WelcomeScreen({
 
         <div className="max-w-3xl">
           <QuestionInput
-            value={question}
-            onChange={onChange}
-            onSubmit={onSubmit}
-          />
+          value={question}
+          onChange={onChange}
+          onSubmit={onSubmit}
+          onVoice={onVoice}
+          listening={listening}
+        />
 
           <div className="mt-7">
             <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.15em] text-muted">
